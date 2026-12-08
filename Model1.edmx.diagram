@@ -4,14 +4,27 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="0f001600c7b54022a049e8f3a05e391b" Name="Diagram1">
-        <EntityTypeShape EntityType="PR2_demkaModel.Provider" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.PVZ" Width="1.5" PointX="2.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.Status" Width="1.5" PointX="4.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.User" Width="1.5" PointX="3" PointY="0.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.UserRole" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
-        <AssociationConnector Association="PR2_demkaModel.FK_User_UserRole" ManuallyRouted="false" />
+      <Diagram DiagramId="e1c25cf76dc24b0ebf45120e5ab09b20" Name="Diagram1">
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.Category" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.Manufacturer" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.Order" Width="1.5" PointX="3" PointY="11.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.OrderProduct" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.Product" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.PVZ" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.Role" Width="1.5" PointX="1.5" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.Status" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_DemkaToysModel.User" Width="1.5" PointX="0.75" PointY="14.125" IsExpanded="true" />
+        <AssociationConnector Association="PR2_DemkaToysModel.FK_Product_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_DemkaToysModel.FK_Product_Manufacturer" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_DemkaToysModel.FK_Order_PVZ" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_DemkaToysModel.FK_Order_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_DemkaToysModel.FK_Order_User" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_DemkaToysModel.FK_OrderProduct_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_DemkaToysModel.FK_OrderProduct_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_DemkaToysModel.FK_Product_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_DemkaToysModel.FK_User_Role" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

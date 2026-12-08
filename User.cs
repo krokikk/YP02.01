@@ -14,12 +14,20 @@ namespace Bike_Demka
     
     public partial class User
     {
-        public double ID { get; set; }
-        public double Role { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public User()
+        {
+            this.Order = new HashSet<Order>();
+        }
+    
+        public int ID { get; set; }
+        public int RoleID { get; set; }
         public string FIO { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }
     
-        public virtual UserRole UserRole { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Order> Order { get; set; }
+        public virtual Role Role { get; set; }
     }
 }
