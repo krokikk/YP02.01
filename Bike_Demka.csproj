@@ -205,7 +205,6 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Docs\diagram.png" />
     <Resource Include="Images\10.JPG" />
     <Resource Include="Images\2.JPG" />
     <Resource Include="Images\3.JPG" />
@@ -222,6 +221,7 @@
     <Resource Include="Images\bike.ico" />
     <Content Include="DB\scriptBike.sql" />
     <Resource Include="Docs\Блок схема.drawio.png" />
+    <Resource Include="Docs\diagram.png" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
