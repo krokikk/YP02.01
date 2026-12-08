@@ -1,0 +1,229 @@
+﻿
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+
+
+
+namespace Bike_Demka.Pages
+{
+    public partial class MainPage : Page
+    {
+        private ICollectionView productsView;
+
+        public MainPage()
+        {
+            InitializeComponent();
+            LoadUser();
+            LoadProducts();
+        }
+
+        private void LoadUser()
+        {
+            if (Core.user == null)
+            {
+                UserLabel.Text = "Гость";
+                ToolsPanel.Visibility = Visibility.Collapsed;
+                OrdersButton.Visibility = Visibility.Collapsed;
+                AddButton.Visibility = Visibility.Collapsed;
+                DeleteButton.Visibility = Visibility.Collapsed;
+                return;
+            }
+
+            UserLabel.Text = Core.user.FIO;
+
+            if (Core.user.Role == 1)
+            {
+                ToolsPanel.Visibility = Visibility.Visible;
+                OrdersButton.Visibility = Visibility.Visible;
+                AddButton.Visibility = Visibility.Visible;
+                DeleteButton.Visibility = Visibility.Visible;
+            }
+            else if (Core.user.Role == 2)
+            {
+                ToolsPanel.Visibility = Visibility.Visible;
+                OrdersButton.Visibility = Visibility.Visible;
+                AddButton.Visibility = Visibility.Collapsed;
+                DeleteButton.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                ToolsPanel.Visibility = Visibility.Collapsed;
+                OrdersButton.Visibility = Visibility.Visible;
+                AddButton.Visibility = Visibility.Collapsed;
+                DeleteButton.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void LoadProducts()
+        {
+            var products = Core.Context.Product.ToList();
+            productsView = CollectionViewSource.GetDefaultView(products);
+            ProductsList.ItemsSource = productsView;
+            FiltersChanged(null, null);
+        }
+
+        private void FiltersChanged(object sender, RoutedEventArgs e)
+        {
+            if (productsView == null) return;
+
+            productsView.Filter = item =>
+            {
+                var product = item as Product;
+                if (product == null) return false;
+
+                string search = SearchBox.Text.ToLower();
+
+                string allText =
+                    (product.Article ?? "") + " " +
+                    (product.Name ?? "") + " " +
+                    (product.Description ?? "") + " " +
+                    (product.Category?.Name ?? "") + " " +
+                    (product.Manufacturer?.Name ?? "") + " " +
+                    (product.Provider?.Name ?? "");
+
+                if (!allText.ToLower().Contains(search))
+                    return false;
+
+                int range = RangeBox.SelectedIndex;
+
+                if (range == 1 && (product.Sale < 0 || product.Sale >= 12))
+                    return false;
+
+                if (range == 2 && (product.Sale < 12 || product.Sale >= 19))
+                    return false;
+
+                if (range == 3 && product.Sale < 19)
+                    return false;
+
+                return true;
+            };
+
+            productsView.SortDescriptions.Clear();
+
+            switch (SortBox.SelectedIndex)
+            {
+                case 1:
+                    productsView.SortDescriptions.Add(new SortDescription("Count", ListSortDirection.Ascending));
+                    break;
+                case 2:
+                    productsView.SortDescriptions.Add(new SortDescription("Count", ListSortDirection.Descending));
+                    break;
+                case 3:
+                    productsView.SortDescriptions.Add(new SortDescription("Cost", ListSortDirection.Ascending));
+                    break;
+                case 4:
+                    productsView.SortDescriptions.Add(new SortDescription("Cost", ListSortDirection.Descending));
+                    break;
+                case 5:
+                    productsView.SortDescriptions.Add(new SortDescription("Sale", ListSortDirection.Ascending));
+                    break;
+                case 6:
+                    productsView.SortDescriptions.Add(new SortDescription("Sale", ListSortDirection.Descending));
+                    break;
+                default:
+                    productsView.SortDescriptions.Add(new SortDescription("Article", ListSortDirection.Ascending));
+                    break;
+            }
+
+            productsView.Refresh();
+        }
+
+        private void Back_Click(object sender, RoutedEventArgs e)
+        {
+            if (Core.user == null)
+            {
+                NavigationService.Navigate(new AuthPage());
+                return;
+            }
+
+            Core.user = null;
+            NavigationService.Navigate(new AuthPage());
+        }
+
+        private void Orders_Click(object sender, RoutedEventArgs e)
+        {
+            if (Core.user == null || (Core.user.Role != 1 && Core.user.Role != 2))
+                return;
+
+            NavigationService.Navigate(new OrderPage());
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            if (Core.user == null || Core.user.Role != 1)
+            {
+                MessageBox.Show("Добавлять товары может только администратор!");
+                return;
+            }
+
+            ProductEditWindow window = new ProductEditWindow();
+
+            if (window.ShowDialog() == true)
+                LoadProducts();
+        }
+
+
+        private void Edit_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (Core.user == null || Core.user.Role != 1)
+                return;
+
+            Product product = ProductsList.SelectedItem as Product;
+
+            if (product == null)
+                return;
+
+            ProductEditWindow window = new ProductEditWindow(product);
+
+            if (window.ShowDialog() == true)
+                LoadProducts();
+        }
+
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            if (Core.user == null || Core.user.Role != 1)
+                return;
+
+            Product product = ProductsList.SelectedItem as Product;
+
+            if (product == null)
+            {
+                MessageBox.Show("Выберите товар для удаления!");
+                return;
+            }
+
+            bool hasOrders = Core.Context.OrderProduct.Any(x => x.ProductID == product.ID);
+
+            if (hasOrders)
+            {
+                MessageBox.Show("Невозможно удалить товар, так как он присутствует в заказах!",
+                    "Удаление невозможно", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (MessageBox.Show("Вы действительно хотите удалить товар?", "Подтверждение",
+                MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    Core.Context.Product.Remove(product);
+                    Core.Context.SaveChanges();
+                    MessageBox.Show("Товар успешно удалён!");
+                    LoadProducts();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Ошибка удаления: " + ex.Message);
+                }
+            }
+        }
+    }
+}
+

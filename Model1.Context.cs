@@ -13,10 +13,10 @@ namespace Bike_Demka
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class PR2demkaEntities : DbContext
+    public partial class PR2_demkaEntities : DbContext
     {
-        public PR2demkaEntities()
-            : base("name=PR2demkaEntities")
+        public PR2_demkaEntities()
+            : base("name=PR2_demkaEntities")
         {
         }
     
@@ -25,6 +25,11 @@ namespace Bike_Demka
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<Category> Category { get; set; }
+        public virtual DbSet<Manufacturer> Manufacturer { get; set; }
+        public virtual DbSet<Order> Order { get; set; }
+        public virtual DbSet<OrderProduct> OrderProduct { get; set; }
+        public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<Provider> Provider { get; set; }
         public virtual DbSet<PVZ> PVZ { get; set; }
         public virtual DbSet<Status> Status { get; set; }
