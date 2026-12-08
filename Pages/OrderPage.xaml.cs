@@ -1,23 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace Bike_Demka.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для OrderPage.xaml
-    /// </summary>
     public partial class OrderPage : Page
     {
         private bool IsAdmin => Core.user != null && Core.user.Role == 1;
@@ -28,11 +17,15 @@ namespace Bike_Demka.Pages
 
             AddButton.Visibility = IsAdmin ? Visibility.Visible : Visibility.Collapsed;
             DeleteButton.Visibility = IsAdmin ? Visibility.Visible : Visibility.Collapsed;
+
             LoadOrders();
         }
 
         private void LoadOrders()
         {
+            // Загружаем заказы вместе со связанными данными:
+            // клиентом, статусом и пунктом выдачи.
+            // Сначала показываем самые новые заказы.
             OrdersList.ItemsSource = Core.Context.Order
                 .Include("User")
                 .Include("Status")
@@ -87,6 +80,7 @@ namespace Bike_Demka.Pages
                 return;
             }
 
+            // Запрашиваем подтверждение перед удалением заказа и связанных с ним товаров.
             if (MessageBox.Show(
                 "Удалить выбранный заказ вместе со всеми его товарами?",
                 "Подтверждение",
@@ -96,12 +90,17 @@ namespace Bike_Demka.Pages
 
             try
             {
+                // Сначала удаляем все записи о товарах, входящих в заказ,
+                // чтобы не нарушить связи между таблицами базы данных.
                 var orderProducts = order.OrderProduct.ToList();
                 Core.Context.OrderProduct.RemoveRange(orderProducts);
+
                 Core.Context.Order.Remove(order);
+
                 Core.Context.SaveChanges();
 
                 MessageBox.Show("Заказ успешно удалён!");
+
                 LoadOrders();
             }
             catch (Exception ex)

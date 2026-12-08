@@ -199,7 +199,7 @@
     <None Include="Docs\PR2_demka.bak" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <None Include="Pages\App.config" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />

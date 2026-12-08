@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace Bike_Demka
 {
+    // класс для работы с продуктом
     public partial class Product
     {
         public double FinalPrice => Cost * (100 - Sale) / 100.0;

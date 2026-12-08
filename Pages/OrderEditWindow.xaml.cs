@@ -1,18 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-
 
 namespace Bike_Demka.Pages
 {
@@ -41,11 +30,13 @@ namespace Bike_Demka.Pages
 
             if (editingOrder != null)
             {
+                // Если заказ передан в конструктор, открываем режим редактирования.
                 WindowTitle.Text = "Редактирование заказа";
                 LoadOrder();
             }
             else
             {
+                // Если заказ не передан, открываем режим создания нового заказа.
                 WindowTitle.Text = "Добавление заказа";
                 StartDatePicker.SelectedDate = DateTime.Today;
             }
@@ -53,6 +44,7 @@ namespace Bike_Demka.Pages
 
         private void LoadOrder()
         {
+            // Заполняем поля данными выбранного заказа.
             CodeBox.Text = editingOrder.Code.ToString();
             ClientBox.SelectedValue = editingOrder.ClientID;
             StatusBox.SelectedValue = editingOrder.StatusID;
@@ -116,6 +108,7 @@ namespace Bike_Demka.Pages
                     order = editingOrder;
                 }
 
+                // Переносим значения из полей окна в объект заказа.
                 order.Code = code;
                 order.ClientID = (int)ClientBox.SelectedValue;
                 order.StatusID = (int)StatusBox.SelectedValue;

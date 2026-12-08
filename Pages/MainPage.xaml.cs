@@ -8,8 +8,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 
-
-
 namespace Bike_Demka.Pages
 {
     public partial class MainPage : Page
@@ -23,6 +21,7 @@ namespace Bike_Demka.Pages
             LoadProducts();
         }
 
+        // Настройка интерфейса в зависимости от роли пользователя
         private void LoadUser()
         {
             if (Core.user == null)
@@ -60,6 +59,7 @@ namespace Bike_Demka.Pages
             }
         }
 
+        // Загружает товары из базы данных и создаёт представление для поиска и сортировки
         private void LoadProducts()
         {
             var products = Core.Context.Product.ToList();
@@ -168,7 +168,6 @@ namespace Bike_Demka.Pages
                 LoadProducts();
         }
 
-
         private void Edit_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
             if (Core.user == null || Core.user.Role != 1)
@@ -185,7 +184,6 @@ namespace Bike_Demka.Pages
                 LoadProducts();
         }
 
-
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
             if (Core.user == null || Core.user.Role != 1)
@@ -199,6 +197,8 @@ namespace Bike_Demka.Pages
                 return;
             }
 
+            // Проверяем, используется ли товар в заказах
+            // Если используется, удаление запрещено
             bool hasOrders = Core.Context.OrderProduct.Any(x => x.ProductID == product.ID);
 
             if (hasOrders)
@@ -226,4 +226,3 @@ namespace Bike_Demka.Pages
         }
     }
 }
-
