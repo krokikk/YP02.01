@@ -15,7 +15,7 @@
                 <TextBlock x:Name="UserLabel" DockPanel.Dock="Right" FontSize="14" VerticalAlignment="Center"/>
             </DockPanel>
         </Border>
-        <ListView x:Name="OrdersList" Grid.Row="2" Margin="15,0" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListView x:Name="OrdersList" Grid.Row="2" Margin="15,0" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="OrdersGrid_MouseDoubleClick">
             <ListView.ItemTemplate>
 
                 <DataTemplate>
