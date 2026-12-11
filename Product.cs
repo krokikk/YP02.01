@@ -12,18 +12,31 @@ namespace Bike_Demka
     using System;
     using System.Collections.Generic;
     
-    public partial class UserRole
+    public partial class Product
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public UserRole()
+        public Product()
         {
-            this.User = new HashSet<User>();
+            this.OrderProduct = new HashSet<OrderProduct>();
         }
     
-        public double ID { get; set; }
-        public string Role { get; set; }
+        public int ID { get; set; }
+        public string Articul { get; set; }
+        public string Name { get; set; }
+        public string Unit { get; set; }
+        public int ProviderID { get; set; }
+        public int ManufacturerID { get; set; }
+        public int CategoryID { get; set; }
+        public int Discount { get; set; }
+        public int Quantity { get; set; }
+        public string Description { get; set; }
+        public string Image { get; set; }
+        public decimal Price { get; set; }
     
+        public virtual Category Category { get; set; }
+        public virtual Manufacturer Manufacturer { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<User> User { get; set; }
+        public virtual ICollection<OrderProduct> OrderProduct { get; set; }
+        public virtual Provider Provider { get; set; }
     }
 }
