@@ -78,8 +78,8 @@
                                     <TextBlock Text="{Binding Category.Name, StringFormat=Категория: {0}}"/>
                                     <TextBlock Text="{Binding Manufacturer.Name, StringFormat=Производитель: {0}}"/>
                                     <TextBlock Text="{Binding Provider.Name, StringFormat=Поставщик: {0}}"/>
-                                    <TextBlock Text="{Binding Ed, StringFormat=Единица измерения: {0}}"/>
-                                    <TextBlock Text="{Binding Count, StringFormat=На складе: {0}}"/>
+                                    <TextBlock Text="{Binding Unit, StringFormat=Единица измерения: {0}}"/>
+                                    <TextBlock Text="{Binding Quantity, StringFormat=На складе: {0}}"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
                                     <TextBlock Text="{Binding Sale, StringFormat=Скидка: {0}%}" FontSize="15" FontWeight="Bold" HorizontalAlignment="Right"/>
